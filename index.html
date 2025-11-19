@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>POWERFUL Link Combiner</title>
+<style>
+body{font-family:Arial;background:#eef1f5;padding:20px;}
+.box{max-width:600px;margin:auto;background:#fff;padding:20px;border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+input,select{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:6px;}
+button{padding:12px;width:100%;background:#ff3d00;color:#fff;border:none;border-radius:6px;font-size:18px;cursor:pointer;}
+button:hover{opacity:0.85;}
+#out{margin-top:15px;background:#e1ffe3;padding:10px;border-radius:6px;word-break:break-all;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>POWERFUL Link Combiner (Any Ad Network)</h2>
+
+<label>Ad Type</label>
+<select id="adType">
+<option value="script">Script URL</option>
+<option value="inline">Inline Script</option>
+<option value="page">Ad Landing Page URL</option>
+<option value="popup">Popup Ad URL</option>
+<option value="multi">Auto Smart (Detect & Load)</option>
+</select>
+
+<label>Ad Input</label>
+<input id="ad" placeholder="Script URL / Ad Page / Inline Script">
+
+<label>Main Link (Redirect)</label>
+<input id="main" placeholder="https://your-main-link.com">
+
+<label>Ad Duration (ms)</label>
+<input id="delay" value="3000">
+
+<button onclick="gen()">Generate Powerful Link</button>
+
+<div id="out"></div>
+</div>
+
+<script>
+function gen(){
+ let ad=document.getElementById('ad').value.trim();
+ let main=document.getElementById('main').value.trim();
+ let type=document.getElementById('adType').value;
+ let delay=document.getElementById('delay').value;
+
+ if(!ad||!main){alert("Fill all fields!"); return;}
+
+ let base=window.location.origin + "/redirect.html";
+ let link = base + "?ad="+encodeURIComponent(ad)+"&main="+encodeURIComponent(main)+"&type="+type+"&delay="+delay;
+
+ document.getElementById('out').innerHTML="<b>Your Link:</b><br>"+link;
+}
+</script>
+
+</body>
+</html>

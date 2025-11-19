@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<style>
+body{background:#0a0f1d;color:#fff;font-family:Arial;text-align:center;padding-top:100px;}
+iframe{width:100%;max-width:700px;height:380px;border:0;border-radius:10px;margin-top:20px;}
+#msg{opacity:0.8;}
+</style>
+</head>
+<body>
+
+<h2 id="title">Preparing Ad…</h2>
+<p id="msg">Please wait while we load your content</p>
+<div id="box"></div>
+
+<script>
+function q(k){return new URLSearchParams(location.search).get(k);}
+let ad=q("ad"),main=q("main"),type=q("type"),delay=parseInt(q("delay")||"3000");
+
+function safeOpen(url){
+ try{ window.open(url,"_blank"); return true; }catch(e){ return false; }
+}
+let box=document.getElementById('box');
+
+function loadScript(url){
+ let s=document.createElement('script');
+ s.src=url; s.async=true;
+ s.onerror=()=>console.log("Script fail");
+ document.body.appendChild(s);
+}
+
+// POWERFUL ENGINE
+switch(type){
+
+case "script":
+  loadScript(ad);
+break;
+
+case "inline":
+  try{
+    let d=document.createElement('div');
+    d.innerHTML=ad;
+    document.body.appendChild(d);
+  }catch(e){}
+break;
+
+case "page":
+  try{
+    let f=document.createElement('iframe');
+    f.src=ad;
+    box.appendChild(f);
+  }catch(e){
+    safeOpen(ad);
+  }
+break;
+
+case "popup":
+  safeOpen(ad);
+break;
+
+case "multi":
+  if(ad.includes("<script")){           // Inline script
+    let d=document.createElement('div');
+    d.innerHTML=ad; document.body.appendChild(d);
+  }
+  else if(ad.endsWith(".js")){         // Script URL
+    loadScript(ad);
+  }
+  else if(ad.includes("http")){        // Ad landing page
+    let f=document.createElement('iframe');
+    f.src=ad; box.appendChild(f);
+    setTimeout(()=>safeOpen(ad),1500); // Popup fallback
+  }
+break;
+
+}
+
+setTimeout(()=>{ window.location.href=main; }, delay);
+</script>
+
+</body>
+</html>
